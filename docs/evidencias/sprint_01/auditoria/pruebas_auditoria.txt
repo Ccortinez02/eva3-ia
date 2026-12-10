@@ -1,0 +1,57 @@
+PRUEBAS AUDITORÍA SPRINT 01
+Fecha: 2026-12-09
+Entorno: macOS Darwin 25.6.0, Python 3.13.1, Node 23.11.0
+
+=== COMANDO 1: Re-ejecución suite completa ===
+$ cd backend && source .venv/bin/activate && python -m pytest tests/ -v --tb=short
+EXIT CODE: 0
+RESULTADO: 48 passed, 48 warnings in 70.88s
+
+Desglose:
+  tests/test_auth.py:      11 PASSED
+  tests/test_metrics.py:    4 PASSED
+  tests/test_priority.py:  14 PASSED
+  tests/test_tickets.py:   19 PASSED
+  TOTAL:                   48 PASSED / 0 FAILED / 0 SKIPPED
+
+=== COMANDO 2: Verificación arranque backend ===
+$ uvicorn main:app --port 8000 &
+$ curl -s http://localhost:8000/api/health
+EXIT CODE: 0
+RESULTADO: {"status":"ok","version":"1.0.0-sprint1","mode":"manual"}
+
+$ curl -s http://localhost:8000/docs | head -5
+EXIT CODE: 0
+RESULTADO: Página HTML de Swagger UI — OpenAPI operativo
+
+=== COMANDO 3: Build frontend ===
+$ cd frontend && npm run build
+EXIT CODE: 0
+RESULTADO:
+  ✓ 92 modules transformed
+  dist/index.html: 0.38 kB
+  dist/assets/index-D-NT0v5T.js: 330.60 kB (gzip: 103.47 kB)
+  ✓ built in 79ms
+
+=== COMANDO 4: Búsqueda de llamadas LLM ===
+$ grep -rn "gemini|openai|anthropic|google.genai|GEMINI_API_KEY" backend/app/ --include="*.py"
+EXIT CODE: 1 (sin resultados)
+RESULTADO: Cero ocurrencias — CONFIRMADO sin LLM en Sprint 1
+
+=== COMANDO 5: Verificación .gitignore ===
+$ grep "\.env\b\|\.db$\|sqlite" .gitignore
+RESULTADO:
+  .env  (línea 18)
+  *.db  (línea 20)
+  *.sqlite  (línea 21)
+  *.sqlite3 (línea 22)
+
+=== COMANDO 6: Verificación .env oculto ===
+$ cat backend/.env | sed 's/=.*/=<REDACTED>/'
+RESULTADO:
+  SECRET_KEY=<REDACTED>
+  DATABASE_URL=<REDACTED>
+  CORS_ORIGINS=<REDACTED>
+  ACCESS_TOKEN_EXPIRE_HOURS=<REDACTED>
+
+CONCLUSIÓN: .env existe localmente con valores reales pero no rastreado por git.

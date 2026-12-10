@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-12-10T01:48:23.464113+00:00",
+  "dry_run": false,
+  "total_tickets": 50,
+  "evaluables": 45,
+  "info_insuficiente_excluidos": 5,
+  "accuracy_categoria": {
+    "value": 0.044444444444444446,
+    "numerator": 2,
+    "denominator": 45
+  },
+  "accuracy_impacto": {
+    "value": 0.7333333333333333,
+    "numerator": 33,
+    "denominator": 45
+  },
+  "accuracy_urgencia": {
+    "value": 0.8222222222222222,
+    "numerator": 37,
+    "denominator": 45
+  },
+  "accuracy_prioridad": {
+    "value": 0.6666666666666666,
+    "numerator": 30,
+    "denominator": 45
+  },
+  "json_validos": {
+    "value": 1.0,
+    "numerator": 50,
+    "denominator": 50
+  },
+  "latencia_media_ms": 2520.4131341405446,
+  "latencia_p95_ms": 3480.1821670043864,
+  "tokens_total_in": 24789.0,
+  "tokens_total_out": 11341.0,
+  "costo_total_clp": 23.20875,
+  "nota_etiquetas": "Etiquetas de referencia generadas y revisadas por IA (claude-sonnet-4-6). NO validadas por humanos. Ver datasets/evaluacion_50_revisado.json.",
+  "nota_free_tier": "Costo efectivo = $0 (Free Tier). Costo equivalente en paid tier = costo_total_clp.",
+  "meta_categoria": 0.9,
+  "meta_prioridad": 0.85,
+  "meta_json_validos": 0.95,
+  "meta_latencia_media_ms": 10000
+}

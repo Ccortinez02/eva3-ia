@@ -1,0 +1,112 @@
+[
+  {
+    "id": "ajuste_001",
+    "titulo": "No puedo iniciar sesión en el sistema de RRHH",
+    "descripcion": "Desde esta mañana no puedo acceder al portal de RRHH con mis credenciales habituales. Me aparece el mensaje 'Usuario o contraseña incorrectos' aunque estoy seguro de que son correctas. Llevo 3 horas sin poder ingresar.",
+    "etiqueta_categoria": "accesos_autenticacion",
+    "etiqueta_impacto": "medio",
+    "etiqueta_urgencia": "media",
+    "etiqueta_prioridad": "media",
+    "tipo": "normal",
+    "notas": "Ticket de ajuste — no usar en evaluación"
+  },
+  {
+    "id": "ajuste_002",
+    "titulo": "El monitor del computador de recepción no enciende",
+    "descripcion": "El monitor de la PC de recepción principal no enciende desde ayer. Probé desconectar y reconectar el cable de poder pero no funciona. El computador sí enciende (se escuchan los sonidos de inicio) pero no hay imagen en la pantalla.",
+    "etiqueta_categoria": "hardware",
+    "etiqueta_impacto": "medio",
+    "etiqueta_urgencia": "alta",
+    "etiqueta_prioridad": "alta",
+    "tipo": "normal",
+    "notas": "Ticket de ajuste — no usar en evaluación"
+  },
+  {
+    "id": "ajuste_003",
+    "titulo": "Internet muy lento en toda la oficina del piso 3",
+    "descripcion": "Desde las 9:00 de hoy, el internet está extremadamente lento en todas las máquinas del piso 3. Las páginas tardan más de 2 minutos en cargar. Los equipos del piso 1 y 2 funcionan con normalidad. Somos 15 personas afectadas.",
+    "etiqueta_categoria": "conectividad_redes",
+    "etiqueta_impacto": "alto",
+    "etiqueta_urgencia": "alta",
+    "etiqueta_prioridad": "critica",
+    "tipo": "normal",
+    "notas": "Ticket de ajuste — no usar en evaluación"
+  },
+  {
+    "id": "ajuste_004",
+    "titulo": "El software de facturación arroja error al generar boletas",
+    "descripcion": "Al intentar generar una boleta electrónica en el sistema de facturación, aparece el error: 'Error de conexión con servidor SII: timeout'. Esto ocurre desde esta tarde. Necesito facturar a clientes urgentemente.",
+    "etiqueta_categoria": "software_aplicaciones",
+    "etiqueta_impacto": "alto",
+    "etiqueta_urgencia": "alta",
+    "etiqueta_prioridad": "critica",
+    "tipo": "normal",
+    "notas": "Ticket de ajuste — no usar en evaluación"
+  },
+  {
+    "id": "ajuste_005",
+    "titulo": "Necesito instalar Word en mi computador nuevo",
+    "descripcion": "Me asignaron un computador nuevo y no tiene Microsoft Word instalado. Necesito este programa para realizar mis funciones diarias de redacción de documentos y envío de informes.",
+    "etiqueta_categoria": "software_aplicaciones",
+    "etiqueta_impacto": "bajo",
+    "etiqueta_urgencia": "media",
+    "etiqueta_prioridad": "baja",
+    "tipo": "normal",
+    "notas": "Ticket de ajuste — no usar en evaluación"
+  },
+  {
+    "id": "ajuste_006",
+    "titulo": "problema",
+    "descripcion": "todo malo",
+    "etiqueta_categoria": "otros",
+    "etiqueta_impacto": "desconocido",
+    "etiqueta_urgencia": "desconocido",
+    "etiqueta_prioridad": "pendiente_informacion",
+    "tipo": "insuficiente",
+    "notas": "Ticket de ajuste — información insuficiente para clasificar"
+  },
+  {
+    "id": "ajuste_007",
+    "titulo": "La impresora del área de finanzas no imprime en color",
+    "descripcion": "La impresora HP LaserJet del área de finanzas solo imprime en blanco y negro aunque configuramos la impresión en color. Esto ocurre desde ayer. Necesitamos imprimir los balances trimestrales con gráficos en color para la reunión del lunes.",
+    "etiqueta_categoria": "impresion_perifericos",
+    "etiqueta_impacto": "medio",
+    "etiqueta_urgencia": "media",
+    "etiqueta_prioridad": "media",
+    "tipo": "normal",
+    "notas": "Ticket de ajuste — no usar en evaluación"
+  },
+  {
+    "id": "ajuste_008",
+    "titulo": "No recibo correos de clientes externos desde hace 2 días",
+    "descripcion": "Desde el miércoles no recibo correos electrónicos de personas ajenas a la empresa. Los correos internos entre colegas llegan con normalidad. Revisé el spam y no hay nada. Es urgente porque estoy esperando contratos de clientes.",
+    "etiqueta_categoria": "correo_electronico",
+    "etiqueta_impacto": "alto",
+    "etiqueta_urgencia": "alta",
+    "etiqueta_prioridad": "critica",
+    "tipo": "normal",
+    "notas": "Ticket de ajuste — no usar en evaluación"
+  },
+  {
+    "id": "ajuste_009",
+    "titulo": "Sospecho que mi computador tiene un virus",
+    "descripcion": "Mi computador ha estado mostrando ventanas emergentes extrañas con publicidad desde ayer. El antivirus que tenemos instalado no detecta nada. También noto que el equipo está más lento de lo habitual y que algunos archivos desaparecieron.",
+    "etiqueta_categoria": "seguridad_informatica",
+    "etiqueta_impacto": "alto",
+    "etiqueta_urgencia": "alta",
+    "etiqueta_prioridad": "critica",
+    "tipo": "normal",
+    "notas": "Ticket de ajuste — no usar en evaluación"
+  },
+  {
+    "id": "ajuste_010",
+    "titulo": "No funciona el sistema de asistencia de RRHH",
+    "descripcion": "El sistema corporativo de control de asistencia no permite registrar las horas de entrada y salida. Cuando intento marcar, aparece una pantalla en blanco. Esto afecta a todos en mi sucursal.",
+    "etiqueta_categoria": "sistemas_corporativos",
+    "etiqueta_impacto": "medio",
+    "etiqueta_urgencia": "media",
+    "etiqueta_prioridad": "media",
+    "tipo": "normal",
+    "notas": "Ticket de ajuste — no usar en evaluación"
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "nota_metodologica": "LIMITACIÓN METODOLÓGICA: Clasificaciones simuladas por Claude (claude-sonnet-4-6), mismo modelo que generó etiquetas de referencia. Dependencia simulador-árbitro. NO equivalente a experimento con humanos reales. Línea base teórica reproducible.",
+  "fecha_generacion": "2026-12-10",
+  "total_tickets": 50,
+  "evaluables": 45,
+  "info_insuficiente": 5,
+  "clasificacion_manual_simulada": {
+    "accuracy_categoria_45": {
+      "valor": 1.0,
+      "n": "45/45"
+    },
+    "accuracy_impacto_45": {
+      "valor": 1.0,
+      "n": "45/45"
+    },
+    "accuracy_urgencia_45": {
+      "valor": 1.0,
+      "n": "45/45"
+    },
+    "accuracy_prioridad_45": {
+      "valor": 1.0,
+      "n": "45/45"
+    },
+    "macro_f1_categoria": 1.0,
+    "macro_f1_prioridad": 1.0,
+    "info_insuf_detectados": "5/5"
+  },
+  "gemini_real": {
+    "accuracy_categoria_45": {
+      "valor": 0.9556,
+      "n": "43/45"
+    },
+    "accuracy_impacto_45": {
+      "valor": 0.7333,
+      "n": "33/45"
+    },
+    "accuracy_urgencia_45": {
+      "valor": 0.8222,
+      "n": "37/45"
+    },
+    "accuracy_prioridad_45": {
+      "valor": 0.6667,
+      "n": "30/45"
+    },
+    "macro_f1_categoria": 1.0,
+    "macro_f1_prioridad": 0.5749,
+    "info_insuf_detectados": "4/5"
+  },
+  "comparacion_temporal": {
+    "tiempo_manual_prom_central_s": 63.2,
+    "tiempo_manual_prom_min_s": 50.4,
+    "tiempo_manual_prom_max_s": 78.7,
+    "tiempo_gemini_lat_media_s": 2.313,
+    "factor_aceleracion_pura": 27.3,
+    "reduccion_temporal_pura_pct": 96.3,
+    "tiempo_total_manual_central_s": 3162,
+    "tiempo_total_gemini_inferencia_s": 115.7,
+    "tiempo_operacional_proyectado_gemini_s": 2860.7,
+    "reduccion_temporal_operacional_pct": 9.5,
+    "meta_60pct_inferencia_pura": true,
+    "meta_60pct_operacional": false,
+    "nota_escenario_operacional": "22 auto×2.3s + 24 escalados×(2.3s+90s) + 4 info×(2.3s+45s) + 9 correcciones×45s. Tiempo revisión técnica estimado (60-120s, se usa 90s). Tiempo corrección estimado (30-60s, se usa 45s). Tiempo respuesta solicitante NO incluido."
+  },
+  "cumplimiento_metas": {
+    "meta_60pct_reduccion": {
+      "descripcion": "Reducción temporal ≥60% vs proceso manual",
+      "valor_inferencia_pura": 96.3,
+      "valor_operacional": 9.5,
+      "estado": "proyeccion_teorica_no_demostrada_con_humanos"
+    }
+  }
+}

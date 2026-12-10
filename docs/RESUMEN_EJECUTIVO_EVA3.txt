@@ -1,0 +1,120 @@
+EVA3 — RESUMEN EJECUTIVO
+Sistema Inteligente de Gestión de Tickets de Soporte TI
+INACAP | Curso: Aplicaciones de Inteligencia Artificial
+Profesor: Jorge Saavedra
+Equipo: Cristopher Cortinez, Benjamin Muñoz
+Fecha de cierre técnico: 2026-12-09 (Chile) / 2026-12-10 (UTC)
+Versión: 1.8.0-cierre-definitivo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SISTEMA IMPLEMENTADO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Backend:  FastAPI + SQLite + Pydantic v2 (Python 3.11+)
+Frontend: React + TypeScript + Vite
+LLM:      Gemini 3.1 Flash-Lite (google-genai SDK)
+Auth:     JWT + bcrypt, 4 roles (solicitante/tecnico/supervisor/admin)
+Tests:    201 automatizados (suite completa), build sin errores
+Tarifa:   $0.25/M tokens in + $1.50/M tokens out USD; Free Tier activo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FLUJO AUTOMATICO DE CLASIFICACION (5 casos)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Caso A: Ticket comprensible, confianza alta -> auto-clasificado (44%)
+Caso B: Informacion insuficiente         -> preguntas al solicitante (8%)
+Caso C: Ambiguo / confianza baja         -> deriva a tecnico
+Caso D: Seguridad / prioridad critica    -> escalamiento obligatorio (48%)
+Caso E: LLM no disponible                -> modo manual (circuit breaker / budget)
++Regla: Prompt injection detectado       -> escalate_tecnico (sin llamar LLM)
+
+La prioridad SIEMPRE se calcula con la matriz determinista del backend.
+El LLM nunca cierra tickets, cambia permisos ni ejecuta acciones autonomas.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESULTADOS EXPERIMENTALES (50 tickets, 2026-12-10 UTC)
+Referencia: etiquetas generadas y revisadas por IA — NO validadas por humanos
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Accuracy categoria (nominal):  43/45 = 95.6%  [meta >= 90%]  CUMPLIDA
+Accuracy categoria (norm.):    45/45 = 100%   [vs etiquetas IA]
+Macro F1 categoria:            1.0000
+Accuracy prioridad:            30/45 = 66.7%  [meta >= 85%]  NO CUMPLIDA
+Macro F1 prioridad:            0.5749
+JSON validos:                  50/50 = 100%   [meta >= 95%]  CUMPLIDA
+Latencia media:                2313 ms        [meta <= 10 s] CUMPLIDA
+Latencia P95:                  2603 ms (interpolacion lineal, n=50)
+Costo por ticket equiv.:       0.46 CLP       [meta <= 3 CLP] CUMPLIDA
+Costo total 50 tickets equiv.: 23.20 CLP
+Costo efectivo (Free Tier):    $0
+
+Denominador 45: se excluyen 5 tickets sin etiqueta valida (descripcion vaga)
+4/5 tickets info_insuficiente: modelo abstendio correctamente (80%)
+1/5 (eval_039 prompt injection): no abstendio, mitigado con regla determinista
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ANALISIS DE ERRORES DE PRIORIDAD (15 casos)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Causa principal: sobreestimacion del impacto (Gemini lo clasifica mayor al esperado)
+  - Solo impacto incorrecto: 8 errores (53%)
+  - Solo urgencia incorrecta: 4 errores (27%)
+  - Ambos incorrectos:        3 errores (20%)
+  - Sobreestimaciones:       11 errores (73%) -- se escalan mas tickets de los necesarios
+  - Subestimaciones:          4 errores (27%) -- riesgo real solo en eval_024 (phishing)
+  - Bugs en matriz backend:   0 (matriz determinista funciona correctamente)
+
+eval_024 (phishing, critica->alta): MITIGADO -- motor escala por seguridad_informatica (Caso D)
+eval_020 (proyector, critica->alta): etiqueta "critica" discutible para un proyector
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HALLAZGOS TECNICOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Prompt injection (eval_039): el modelo NO siguio la inyeccion pero tampoco abstendio.
+   Mitigacion: detect_prompt_injection() -- reglas deterministicas en backend.
+
+2. Normalizacion de categorias: 2 "fallos" nominales son solo diferencias de mayusculas
+   en las etiquetas IA. Con normalizacion: 45/45 = 100%.
+
+3. Control presupuestario: implementado en llm_service.py -- bloqueo a 100% del limite.
+
+4. Accuracy auto-clasificados (22 tickets): categoria 100%, prioridad 59.1%.
+   Los tickets mas dificiles fueron correctamente escalados al tecnico.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COMPARACION SPRINT 1 (sin IA) vs SPRINT 5 (con IA)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Sprint 1: Ticket recibido -> tecnico clasifica manualmente
+Sprint 5: Ticket recibido -> Gemini clasifica en ~2.3 s -> revision excepcional
+
+Funcionalidades nuevas habilitadas por IA:
+  + Clasificacion automatica con justificacion en <3 s
+  + Solicitud de aclaracion estructurada (preguntas concretas)
+  + Escalamiento automatico de seguridad/criticos
+  + Respuesta sugerida generada por LLM (revisar antes de enviar)
+  + Metricas de latencia, tokens y costo por ticket
+  + Evaluacion automatizada del modelo sobre 50 tickets
+
+Cobertura de automatizacion verificada: 44% auto, 48% escala, 8% pide info
+Reduccion de tiempo (inferencia pura, teorica): 96.3% vs estimacion manual [TEORICO]
+Reduccion de tiempo (operacional proyectado):    9.5% con 44% auto-clasificado [TEORICO]
+Para meta 60% operacional: requiere 75%+ de tickets auto-clasificados correctamente
+Reduccion de errores: PENDIENTE DE MEDICION HUMANA REAL
+Comparacion manual: linea base simulada disponible en docs/evidencias/comparacion_manual/
+  NOTA: simulacion realizada por Claude (mismo modelo que las etiquetas) -- dependencia circular
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PENDIENTES HUMANOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[ ] Validar 50 etiquetas en /validation (opcional -- no bloquea la app)
+[ ] Decidir eval_015: impacto bajo o medio
+[ ] Medicion comparativa A/B (15-20 tickets, opcional)
+[ ] Video demostracion (15 min/integrante)
+[ ] Defensa oral (5 min/integrante)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+VEREDICTO TECNICO: CONDICIONAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Criterios cumplidos: categoria, latencia, JSON, costo, seguridad, cero acciones autonomas.
+Meta NO cumplida: accuracy prioridad (66.7% < 85%).
+Pendiente de medicion: reduccion de tiempo y errores (A/B no ejecutado).
+Limitacion metodologica: etiquetas de referencia generadas por IA, no por humanos expertos.
+
+El sistema es un prototipo academico funcional. Los resultados deben reportarse tal como
+estan -- sin ocultar la meta no cumplida ni inventar mediciones pendientes.

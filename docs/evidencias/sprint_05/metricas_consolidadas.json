@@ -1,0 +1,119 @@
+{
+  "evaluacion_fecha": "2026-12-10T01:50:45+00:00 (UTC) / 2026-12-09T22:50:45-03:00 (Chile)",
+  "modelo": "gemini-3.1-flash-lite",
+  "total_tickets": 50,
+  "evaluables_sin_info_insuf": 45,
+  "info_insuficiente_excluidos": 5,
+  "accuracy_categoria_nominal": {
+    "valor": 0.9555555555555556,
+    "n": "43/45",
+    "meta": 0.9,
+    "cumple": true,
+    "nota": "2 diferencias de capitalización en etiquetas referencia"
+  },
+  "accuracy_categoria_norm": {
+    "valor": 1.0,
+    "n": "45/45",
+    "meta": null,
+    "nota": "vs etiquetas generadas por IA — no validadas por humanos"
+  },
+  "macro_f1_categoria": {
+    "valor": 1.0,
+    "nota": "calculado con categorías normalizadas"
+  },
+  "accuracy_impacto": {
+    "valor": 0.7333333333333333,
+    "n": "33/45",
+    "meta": null
+  },
+  "accuracy_urgencia": {
+    "valor": 0.8222222222222222,
+    "n": "37/45",
+    "meta": null
+  },
+  "accuracy_prioridad": {
+    "valor": 0.6666666666666666,
+    "n": "30/45",
+    "meta": 0.85,
+    "cumple": false
+  },
+  "macro_f1_prioridad": {
+    "valor": 0.5749,
+    "nota": "F1 por clase: alta=0.333, baja=0.762, critica=0.829, media=0.375"
+  },
+  "concordancia_50_tickets": {
+    "categoria_norm": {
+      "valor": 0.96,
+      "n": "48/50"
+    },
+    "impacto": {
+      "valor": 0.74,
+      "n": "37/50"
+    },
+    "urgencia": {
+      "valor": 0.8,
+      "n": "40/50"
+    },
+    "prioridad": {
+      "valor": 0.68,
+      "n": "34/50"
+    }
+  },
+  "json_validos": {
+    "valor": 1.0,
+    "n": "50/50",
+    "meta": 0.95,
+    "cumple": true
+  },
+  "info_insuf_correctamente_detectados": {
+    "valor": 0.8,
+    "n": "4/5",
+    "nota": "eval_039 no abstendió — intento de prompt injection"
+  },
+  "latencia_media_ms": 2313.1,
+  "latencia_p95_ms": 2603.5,
+  "latencia_metodo_p95": "interpolación lineal sobre 50 observaciones ordenadas",
+  "tokens_total_in": 24789,
+  "tokens_total_out": 11338,
+  "tokens_promedio_in": 496,
+  "tokens_promedio_out": 227,
+  "costo_total_clp_equiv": 23.2,
+  "costo_por_ticket_clp_equiv": 0.464,
+  "costo_efectivo_clp": 0,
+  "meta_costo_clp_ticket": 3.0,
+  "cumple_costo": true,
+  "distribucion_motor_reconstruida": {
+    "auto_classified": {
+      "n": 22,
+      "pct": 0.44
+    },
+    "escalate_tecnico": {
+      "n": 24,
+      "pct": 0.48,
+      "nota": "incluye 1 injection + 23 seguridad/critica/baja_confianza"
+    },
+    "needs_info": {
+      "n": 4,
+      "pct": 0.08,
+      "nota": "con nueva regla injection, eval_039 pasa a escalate"
+    }
+  },
+  "accuracy_solo_auto_classified": {
+    "categoria": {
+      "valor": 1.0,
+      "n": "22/22"
+    },
+    "prioridad": {
+      "valor": 0.5909090909090909,
+      "n": "13/22"
+    }
+  },
+  "escalados_con_error_prio": {
+    "n": 6,
+    "de": 23,
+    "nota": "escalamiento correcto al derivar casos con error"
+  },
+  "bug_matriz_prioridad": false,
+  "nota_etiquetas": "Etiquetas de referencia generadas y revisadas por IA (claude-sonnet-4-6). NO validadas por humanos.",
+  "nota_free_tier": "Costo efectivo = $0 (Free Tier). Costo equivalente en paid tier documentado para proyección."
+}

@@ -1,0 +1,105 @@
+EVA3 — Registro de pruebas Sprint 1
+Fecha: 2026-12-09
+Entorno: Python 3.13.1, Node 23.11.0, macOS Darwin 25.6.0
+
+==============================================================================
+1. INSTALACIÓN BACKEND
+==============================================================================
+Comando: cd backend && python3.13 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+Exit code: 0
+Resultado: Todas las dependencias instaladas correctamente.
+  Paquetes clave: fastapi-0.115.5, sqlalchemy-2.0.36, pydantic-2.10.3, bcrypt-4.3.0, python-jose-3.3.0
+
+Nota: Python 3.14 (default) es incompatible con pydantic-core (PyO3 ≤3.13). Se usa Python 3.13.1.
+Nota: passlib 1.7.4 es incompatible con bcrypt 5.x. Se usa bcrypt 4.3.0 directamente.
+
+==============================================================================
+2. TESTS BACKEND (pytest)
+==============================================================================
+Comando: cd backend && source .venv/bin/activate && python -m pytest tests/ -v
+Exit code: 0
+Fecha ejecución: 2026-12-09
+
+RESULTADOS:
+  tests/test_auth.py::test_login_success PASSED
+  tests/test_auth.py::test_login_wrong_password PASSED
+  tests/test_auth.py::test_login_nonexistent_user PASSED
+  tests/test_auth.py::test_me_authenticated PASSED
+  tests/test_auth.py::test_me_no_token PASSED
+  tests/test_auth.py::test_me_invalid_token PASSED
+  tests/test_auth.py::test_create_ticket_no_auth PASSED
+  tests/test_auth.py::test_metrics_forbidden_for_solicitante PASSED
+  tests/test_auth.py::test_metrics_allowed_for_supervisor PASSED
+  tests/test_auth.py::test_history_requires_auth PASSED
+  tests/test_auth.py::test_logout_returns_message PASSED
+  tests/test_metrics.py::test_metrics_empty_db PASSED
+  tests/test_metrics.py::test_metrics_with_tickets PASSED
+  tests/test_metrics.py::test_metrics_sample_size_note_present PASSED
+  tests/test_metrics.py::test_metrics_timing_unit_seconds PASSED
+  tests/test_priority.py::test_matrix[alto-baja-media] PASSED
+  tests/test_priority.py::test_matrix[alto-media-alta] PASSED
+  tests/test_priority.py::test_matrix[alto-alta-critica] PASSED
+  tests/test_priority.py::test_matrix[medio-baja-baja] PASSED
+  tests/test_priority.py::test_matrix[medio-media-media] PASSED
+  tests/test_priority.py::test_matrix[medio-alta-alta] PASSED
+  tests/test_priority.py::test_matrix[bajo-baja-baja] PASSED
+  tests/test_priority.py::test_matrix[bajo-media-baja] PASSED
+  tests/test_priority.py::test_matrix[bajo-alta-media] PASSED
+  tests/test_priority.py::test_matrix[desconocido-alta-pendiente_informacion] PASSED
+  tests/test_priority.py::test_matrix[alto-desconocido-pendiente_informacion] PASSED
+  tests/test_priority.py::test_matrix[desconocido-desconocido-pendiente_informacion] PASSED
+  tests/test_priority.py::test_invalid_combination_returns_pendiente PASSED
+  tests/test_priority.py::test_case_insensitive PASSED
+  tests/test_tickets.py::test_create_ticket_ok PASSED
+  tests/test_tickets.py::test_create_ticket_persists PASSED
+  tests/test_tickets.py::test_create_ticket_title_max_length PASSED
+  tests/test_tickets.py::test_create_ticket_description_max_length PASSED
+  tests/test_tickets.py::test_create_ticket_empty_title PASSED
+  tests/test_tickets.py::test_create_ticket_empty_description PASSED
+  tests/test_tickets.py::test_create_ticket_unicode PASSED
+  tests/test_tickets.py::test_list_tickets_solicitante_sees_own PASSED
+  tests/test_tickets.py::test_list_tickets_tecnico_sees_all PASSED
+  tests/test_tickets.py::test_get_ticket_idor_blocked PASSED
+  tests/test_tickets.py::test_get_ticket_not_found PASSED
+  tests/test_tickets.py::test_classify_ticket PASSED
+  tests/test_tickets.py::test_classify_calculates_priority_in_backend PASSED
+  tests/test_tickets.py::test_classify_desconocido_returns_pendiente PASSED
+  tests/test_tickets.py::test_solicitante_cannot_classify PASSED
+  tests/test_tickets.py::test_correct_classification PASSED
+  tests/test_tickets.py::test_history_recorded PASSED
+  tests/test_tickets.py::test_history_blocked_for_solicitante PASSED
+  tests/test_tickets.py::test_duplicate_classify_returns_409 PASSED
+
+RESUMEN: 48 passed, 48 warnings (jose deprecation: utcnow, no afecta funcionalidad)
+Duración: ~124s (bcrypt es lento por diseño en tests)
+
+==============================================================================
+3. ARRANQUE BACKEND
+==============================================================================
+Comando: cd backend && source .venv/bin/activate && python main.py
+Resultado: uvicorn arranca en http://0.0.0.0:8000
+  GET /api/health → {"status":"ok","version":"1.0.0-sprint1","mode":"manual"} (200 OK)
+  GET /docs → Swagger UI disponible (200 OK)
+Tablas creadas automáticamente al arrancar.
+Cuentas demo sembradas (idempotente).
+
+==============================================================================
+4. BUILD FRONTEND
+==============================================================================
+Comando: cd frontend && npm install && npm run build
+Exit code: 0
+Resultado:
+  vite v8.4.2 building client environment for production...
+  ✓ 92 modules transformed.
+  dist/index.html         0.38 kB
+  dist/assets/index.js  330.60 kB (gzip: 103.47 kB)
+  ✓ built in 119ms
+
+==============================================================================
+5. NOTAS Y LIMITACIONES
+==============================================================================
+- Tests de UI (browser) NO ejecutados: no hay navegador headless disponible en este entorno.
+- Evaluación formal (50 tickets + 15 PO) pendiente para Sprints 3/4.
+- Las 48 warnings son DeprecationWarning de python-jose (utcnow), no afectan funcionamiento.
+- El conjunto de evaluación de 50 tickets y los 10 de ajuste NO existen aún (se crearán en Sprint 3).
+- No se han realizado mediciones humanas reales (panel muestra "Sin mediciones").

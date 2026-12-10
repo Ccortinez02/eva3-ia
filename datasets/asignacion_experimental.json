@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "descripcion": "Distribución estratificada por categoría para contrabalanceo experimental",
+  "total_tickets": 50,
+  "grupo_a": {
+    "ticket_ids": [
+      "eval_001",
+      "eval_019",
+      "eval_042",
+      "eval_050",
+      "eval_003",
+      "eval_016",
+      "eval_034",
+      "eval_005",
+      "eval_033",
+      "eval_002",
+      "eval_020",
+      "eval_026",
+      "eval_041",
+      "eval_047",
+      "eval_008",
+      "eval_046",
+      "eval_006",
+      "eval_030",
+      "eval_048",
+      "eval_007",
+      "eval_017",
+      "eval_028",
+      "eval_004",
+      "eval_023",
+      "eval_038"
+    ],
+    "cristopher": "manual",
+    "benjamin": "asistido",
+    "size": 25
+  },
+  "grupo_b": {
+    "ticket_ids": [
+      "eval_010",
+      "eval_021",
+      "eval_045",
+      "eval_011",
+      "eval_025",
+      "eval_037",
+      "eval_012",
+      "eval_049",
+      "eval_015",
+      "eval_022",
+      "eval_035",
+      "eval_044",
+      "eval_031",
+      "eval_018",
+      "eval_039",
+      "eval_014",
+      "eval_024",
+      "eval_036",
+      "eval_013",
+      "eval_029",
+      "eval_040",
+      "eval_027",
+      "eval_032",
+      "eval_009",
+      "eval_043"
+    ],
+    "cristopher": "asistido",
+    "benjamin": "manual",
+    "size": 25
+  },
+  "orden_evaluacion": {
+    "cristopher": [
+      "grupo_a_manual",
+      "grupo_b_asistido"
+    ],
+    "benjamin": [
+      "grupo_a_asistido",
+      "grupo_b_manual"
+    ]
+  },
+  "resumen": {
+    "evaluaciones_manuales_cristopher": 25,
+    "evaluaciones_asistidas_cristopher": 25,
+    "evaluaciones_manuales_benjamin": 25,
+    "evaluaciones_asistidas_benjamin": 25,
+    "total_manuales": 50,
+    "total_asistidas": 50,
+    "total_mediciones": 100
+  }
+}
